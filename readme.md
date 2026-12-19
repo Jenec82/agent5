@@ -52,16 +52,6 @@ npx tsx agent5.ts
 
 Agent zpracuje všechny nepřečtené e-maily a průběh (volané nástroje a jejich výsledky) vypisuje do konzole.
 
-### Trvalý běh (IMAP IDLE)
-
-```bash
-npx tsx agent5.ts --watch
-```
-
-Agent nejdřív zpracuje nepřečtenou poštu a pak drží spojení se schránkou v režimu IMAP IDLE. Server mu sám oznámí novou zprávu v INBOXu a agent se během pár sekund spustí. Běží vždy nejvýš jeden běh agenta: pošta, která přijde mezitím, se zpracuje hned po něm. Po výpadku spojení se watcher znovu připojí (s rostoucí prodlevou) a zkontroluje, co mezitím přišlo. Ukončení: Ctrl+C (počká na doběhnutí agenta).
-
-Potvrzování odeslání e-mailu v konzoli (`confirmSend` v [tools/smtp.ts](tools/smtp.ts)) musí být v tomto režimu vypnuté, jinak by agent čekal na odpověď z klávesnice.
-
 ## Možná rozšíření
 
 - Spouštění v intervalu (cron) nebo při příchodu nové pošty (IMAP IDLE)
