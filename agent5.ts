@@ -8,7 +8,7 @@ import { google } from "googleapis";
 process.loadEnvFile();
 
 const auth = new google.auth.JWT({
-  keyFile: "./test4/agent-tests-517415-9b3695697def.json",
+  keyFile: "./agent-tests-517415-9b3695697def.json",
   scopes: ["https://www.googleapis.com/auth/calendar"],
 });
 const calendar = google.calendar({ version: "v3", auth });
